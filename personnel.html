@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Plateforme de Gestion du Personnel - Protection Civile</title>
+  <!-- Lien pour PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#b7181b">
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f5f5fa;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: linear-gradient(90deg, #b7181b 80%, #232333 100%);
+      padding: 26px 10vw 10px 10vw;
+      color: #fff;
+    }
+    .header-title-main {
+      font-size: 1.20rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .header-title-secondary {
+      font-size: 1.09rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .header-title-tertiary {
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin-bottom: 13px;
+    }
+    header h1 {
+      color: #fff;
+      font-size: 2.1rem;
+      letter-spacing: 2px;
+      margin: 0;
+      font-weight: 700;
+      margin-bottom: 2px;
+      text-shadow: 0 1px 2px #2226;
+    }
+    .brand-bar {
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:9px 0 2px 0;
+      background: #232333;
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight:500;
+      box-shadow:0 1px 13px #2223;
+      letter-spacing: 0.7px;
+    }
+    .brand-label {
+      margin-right: 14px;
+      font-weight:400;
+      font-size:1.09rem;
+      color: #ffa726;
+    }
+    .brand-name {
+      font-weight:700;
+      font-size:1.1rem;
+      color: #ffa726;
+      text-shadow:0 1px 10px #23233366;
+      letter-spacing:1.1px;
+    }
+    .sub-title {
+      margin-top: 24px;
+      margin-left: 42px;
+      color: #b7181b;
+      font-size: 1.26rem;
+      font-weight: 600;
+    }
+    .main-container {
+      margin: 32px 5vw;
+      min-width: 760px;
+    }
+    .table-container {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 1px 16px #c2c2c6;
+      padding: 36px 36px 26px 36px;
+      margin-top: 20px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+    .controls .search {
+      border: 2px solid #b7181b;
+      border-radius: 5px;
+      padding: 7px;
+      font-size: 1rem;
+      width: 260px;
+      outline: none;
+    }
+    .controls button {
+      background: #b7181b;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 1.06rem;
+      padding: 10px 28px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .controls button:hover {
+      background: #222;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      padding: 13px 10px;
+      text-align: left;
+    }
+    th {
+      background: #b7181b;
+      color: #fff;
+      font-size: 1.09rem;
+      letter-spacing: 1px;
+      font-weight: 600;
+      border-bottom: 2px solid #9e181a;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    tr:nth-child(even) { background: #f9f9fa; }
+    tr:hover { background: #ffeaea; }
+    td { border-bottom: 1px solid #efefef; }
+    .action-btn {
+      background: #fff;
+      border: 2px solid #b7181b;
+      color: #b7181b;
+      border-radius: 4px;
+      padding: 4px 12px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-right: 5px;
+      transition: all 0.2s;
+    }
+    .action-btn:hover {
+      background: #b7181b;
+      color: #fff;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(40,0,0,0.6);
+      z-index: 99;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal.active { display: flex; }
+    .modal-content {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 12px #b7181b66;
+      width: 410px;
+      padding: 25px 32px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-content h2 {
+      margin-top:0; color:#b7181b; margin-bottom:20px;
+      font-size:1.32rem; font-weight:700; text-align:center;
+    }
+    .modal-content label {
+      font-weight:600; margin-bottom:2px; color: #222;
+    }
+    .modal-content input, .modal-content select {
+      width: 100%;
+      border-radius: 5px;
+      border: 2px solid #b7181b;
+      padding: 7px;
+      margin-bottom: 16px;
+      font-size: .95rem;
+    }
+    .modal-content .form-btns {
+      display: flex; justify-content: flex-end; gap:8px;
+    }
+    .close-btn {
+      position: absolute; top: 8px; right: 14px;
+      background: #fff; color:#b7181b;
+      border: 2px solid #b7181b; border-radius:50%;
+      width: 33px; height: 33px; font-size:1.23rem;
+      font-weight:700; cursor:pointer; outline:none;
+      display: flex; align-items:center; justify-content: center;
+    }
+    .close-btn:hover { background: #ffe6e6; }
+    @media (max-width: 900px) {
+      .main-container, .table-container { min-width:0; padding:10px;}
+      th, td { font-size:0.88rem; padding:7px 2px; }
+      .modal-content { width:95vw; }
+      header h1 { font-size:1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-title-main">Ministère de l’Intérieur et des Collectivités Locales et transport</div>
+    <div class="header-title-secondary">La Direction Générale de la Protection Civile</div>
+    <div class="header-title-tertiary">Direction de la Protection Civile Relizane</div>
+    <h1>Plateforme de gestion de personnel</h1>
+  </header>
+  <div class="brand-bar">
+    <span class="brand-label">Plateforme développée et déposée par</span>
+    <span class="brand-name">Cpt Ouffa Abdelkader</span>
+  </div>
+  <div class="sub-title">Unité secondaire de la protection civile de Oued Rhiou — Gestion professionnelle des agents</div>
+  <div class="main-container">
+    <div class="table-container">
+      <div class="controls">
+        <button onclick="openModal('add')">+ Ajouter agent</button>
+        <input type="search" class="search" id="searchInput" placeholder="🔍 Rechercher... ex: Sergent, nom, service…">
+      </div>
+      <table id="dynamicTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Matricule</th>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Grade</th>
+            <th>Date de naissance</th>
+            <th>Affectation</th>
+            <th>Téléphone</th>
+            <th>Liens</th>
+            <th>Date recrutement</th>
+            <th>Modifier</th>
+            <th>Supprimer</th>
+          </tr>
+        </thead>
+        <tbody>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="modal" id="personnelModal">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal()">×</button>
+      <h2 id="modalTitle">Ajouter un agent</h2>
+      <form id="personnelForm">
+        <label>Matricule</label>
+        <input type="text" id="matricule" required maxlength="12"/>
+        <label>Nom</label>
+        <input type="text" id="nom" required maxlength="32"/>
+        <label>Prénom</label>
+        <input type="text" id="prenom" required maxlength="32"/>
+        <label>Grade</label>
+        <select id="grade" required>
+          <option value="">Choisir...</option>
+          <option>Capitaine</option>
+          <option>Commandant</option>
+          <option>Colonel</option>
+          <option>Lieutenant Colonel</option>
+          <option>Lieutenant</option>
+          <option>Sous-lieutenant</option>
+          <option>Sergent</option>
+          <option>Adjudant</option>
+          <option>Agent</option>
+        </select>
+        <label>Date de naissance</label>
+        <input type="date" id="naissance" required/>
+        <label>Affectation</label>
+        <input type="text" id="affectation" required maxlength="40"/>
+        <label>Téléphone</label>
+        <input type="text" id="telephone" required maxlength="15"/>
+        <label>Liens</label>
+        <input type="url" id="liens" required maxlength="300" placeholder="https://..."/>
+        <label>Date recrutement</label>
+        <input type="date" id="recrutement" required/>
+        <div class="form-btns">
+          <button type="submit" class="action-btn" id="saveBtn">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script>
+    // Gestion des agents
+    let agents = JSON.parse(localStorage.getItem('agents')||'[]');
+    let editIndex = null;
+    function renderTable() {
+      let tbody = document.querySelector("#dynamicTable tbody");
+      tbody.innerHTML = '';
+      agents.forEach((agent, i) => {
+        let tr = document.createElement("tr");
+        tr.innerHTML = `<td>${i+1}</td>
+          <td>${agent.matricule}</td>
+          <td>${agent.nom}</td>
+          <td>${agent.prenom}</td>
+          <td>${agent.grade}</td>
+          <td>${agent.naissance}</td>
+          <td>${agent.affectation}</td>
+          <td>${agent.telephone}</td>
+          <td>${agent.liens ? `<a href="${agent.liens}" target="_blank">${agent.liens.length>32?agent.liens.substr(0,32)+'...':agent.liens}</a>` : ''}</td>
+          <td>${agent.recrutement}</td>
+          <td><button class="action-btn" onclick="editAgent(${i})">✏️</button></td>
+          <td><button class="action-btn" onclick="deleteAgent(${i})">🗑️</button></td>`;
+        tbody.appendChild(tr);
+      });
+    }
+    function openModal(mode, idx=null) {
+      document.getElementById('personnelModal').classList.add('active');
+      document.getElementById('personnelForm').reset();
+      editIndex = null;
+      if (mode==='edit' && idx!==null) {
+        document.getElementById('modalTitle').textContent='Modifier agent';
+        let a=agents[idx];
+        document.getElementById('matricule').value=a.matricule;
+        document.getElementById('nom').value=a.nom;
+        document.getElementById('prenom').value=a.prenom;
+        document.getElementById('grade').value=a.grade;
+        document.getElementById('naissance').value=a.naissance;
+        document.getElementById('affectation').value=a.affectation;
+        document.getElementById('telephone').value=a.telephone;
+        document.getElementById('liens').value=a.liens;
+        document.getElementById('recrutement').value=a.recrutement;
+        editIndex = idx;
+      } else {
+        document.getElementById('modalTitle').textContent='Ajouter un agent';
+      }
+    }
+    function closeModal() {
+      document.getElementById('personnelModal').classList.remove('active');
+    }
+    document.getElementById('personnelForm').onsubmit = function(e){
+      e.preventDefault();
+      let agent = {
+        matricule: document.getElementById('matricule').value,
+        nom: document.getElementById('nom').value,
+        prenom: document.getElementById('prenom').value,
+        grade: document.getElementById('grade').value,
+        naissance: document.getElementById('naissance').value,
+        affectation: document.getElementById('affectation').value,
+        telephone: document.getElementById('telephone').value,
+        liens: document.getElementById('liens').value,
+        recrutement: document.getElementById('recrutement').value
+      };
+      if(editIndex!==null){
+        agents[editIndex] = agent;
+      } else {
+        agents.push(agent);
+      }
+      localStorage.setItem('agents', JSON.stringify(agents));
+      renderTable();
+      closeModal();
+    };
+    function editAgent(idx){
+      openModal('edit',idx);
+    }
+    function deleteAgent(idx){
+      if(confirm("Confirmez-vous la suppression ?")){
+        agents.splice(idx,1);
+        localStorage.setItem('agents', JSON.stringify(agents));
+        renderTable();
+      }
+    }
+    document.getElementById('searchInput').addEventListener('keyup', function(){
+      var filter = this.value.toLowerCase();
+      let tbody = document.querySelector("#dynamicTable tbody");
+      Array.from(tbody.getElementsByTagName('tr')).forEach(tr=>{
+        let visible = Array.from(tr.getElementsByTagName('td')).slice(1,10)
+        .some(td=>td.textContent.toLowerCase().includes(filter));
+        tr.style.display = visible ? '' : 'none';
+      });
+    });
+    renderTable();
+    document.getElementById('personnelModal').onclick=function(e){
+      if(e.target===this)closeModal();
+    };
+  </script>
+
+  <!-- JS pour PWA, à la fin du <body> -->
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('service-worker.js');
+    });
+  }
+  </script>
+</body>
+</html>
